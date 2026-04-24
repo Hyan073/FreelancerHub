@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Vagas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Vagas Disponíveis</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar vagas...">
+            <span class="search-icon">🔍</span>
+        </div>
+        
+        <div class="job-filters">
+            <button class="filter-btn active">Todas</button>
+            <button class="filter-btn">Remoto</button>
+            <button class="filter-btn">Presencial</button>
+            <button class="filter-btn">Híbrido</button>
+        </div>
+        
+        <main class="content">
+            <div class="job-card">
+                <div class="job-header">
+                    <h3>Desenvolvedor React Native</h3>
+                    <span class="job-badge remote">Remoto</span>
+                </div>
+                <div class="job-info">
+                    <span class="job-company">Tech Solutions</span>
+                    <span class="job-budget">R$ 5.000 - R$ 8.000</span>
+                </div>
+                <p class="job-description">Procurando desenvolvedor experiente em React Native para projeto de aplicativo mobile. Prazo: 45 dias.</p>
+                <div class="job-tags">
+                    <span class="tag">React Native</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Mobile</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-applicants">12 candidatos</span>
+                    <button class="btn-apply">Candidatar-se</button>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <div class="job-header">
+                    <h3>Designer Gráfico</h3>
+                    <span class="job-badge hybrid">Híbrido</span>
+                </div>
+                <div class="job-info">
+                    <span class="job-company">Creative Agency</span>
+                    <span class="job-budget">R$ 3.000 - R$ 5.000</span>
+                </div>
+                <p class="job-description">Designer para criação de identidade visual e materiais gráficos. Experiência com Adobe Creative Suite.</p>
+                <div class="job-tags">
+                    <span class="tag">Design</span>
+                    <span class="tag">Photoshop</span>
+                    <span class="tag">Branding</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-applicants">8 candidatos</span>
+                    <button class="btn-apply">Candidatar-se</button>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <div class="job-header">
+                    <h3>Redator de Conteúdo</h3>
+                    <span class="job-badge remote">Remoto</span>
+                </div>
+                <div class="job-info">
+                    <span class="job-company">Content Marketing</span>
+                    <span class="job-budget">R$ 2.000 - R$ 4.000</span>
+                </div>
+                <p class="job-description">Redator para criação de artigos para blog e redes sociais. Conhecimento em SEO é um diferencial.</p>
+                <div class="job-tags">
+                    <span class="tag">Redação</span>
+                    <span class="tag">SEO</span>
+                    <span class="tag">Marketing</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-applicants">15 candidatos</span>
+                    <button class="btn-apply">Candidatar-se</button>
+                </div>
+            </div>
+            
+            <div class="job-card">
+                <div class="job-header">
+                    <h3>Desenvolvedor Full Stack</h3>
+                    <span class="job-badge onsite">Presencial</span>
+                </div>
+                <div class="job-info">
+                    <span class="job-company">StartupXYZ</span>
+                    <span class="job-budget">R$ 6.000 - R$ 10.000</span>
+                </div>
+                <p class="job-description">Desenvolvedor full stack com experiência em Node.js, React e PostgreSQL. Projeto de longa duração.</p>
+                <div class="job-tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">React</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+                <div class="job-footer">
+                    <span class="job-applicants">20 candidatos</span>
+                    <button class="btn-apply">Candidatar-se</button>
+                </div>
+            </div>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

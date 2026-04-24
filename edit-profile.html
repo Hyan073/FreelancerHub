@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Editar Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Editar Perfil</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <main class="content">
+            <form class="profile-edit-form" id="profileForm">
+                <div class="profile-section">
+                    <h3>Informações Pessoais</h3>
+                    <div class="input-group">
+                        <input type="text" id="profileName" placeholder="Nome completo" value="João Silva" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="profileBio" placeholder="Sobre você" rows="4">Desenvolvedor mobile com 5 anos de experiência em React Native e desenvolvimento iOS/Android. Especializado em criar aplicativos escaláveis e performáticos.</textarea>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <input type="email" id="profileEmail" placeholder="Email" value="joao.silva@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="profilePhone" placeholder="Telefone" value="(11) 98765-4321" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="profileLocation" placeholder="Localização" value="São Paulo, SP">
+                    </div>
+                </div>
+
+                <div class="profile-section" id="freelancerEditSection">
+                    <h3>Habilidades</h3>
+                    <div class="tags-input">
+                        <input type="text" id="skillsInput" placeholder="Digite uma habilidade e pressione Enter">
+                        <div class="tags-container" id="tagsContainer">
+                            <div class="tag-item">
+                                <span>React Native</span>
+                                <button type="button" class="tag-remove" onclick="this.parentElement.remove()">×</button>
+                            </div>
+                            <div class="tag-item">
+                                <span>JavaScript</span>
+                                <button type="button" class="tag-remove" onclick="this.parentElement.remove()">×</button>
+                            </div>
+                            <div class="tag-item">
+                                <span>TypeScript</span>
+                                <button type="button" class="tag-remove" onclick="this.parentElement.remove()">×</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section" id="freelancerPortfolioSection">
+                    <h3>Portfólio</h3>
+                    <div id="portfolioLimit" class="portfolio-limit">
+                        <p>Você pode adicionar até <span class="limit-count" id="portfolioCount">0/3</span> projetos no plano gratuito</p>
+                    </div>
+                    <div class="portfolio-grid" id="portfolioGrid">
+                    </div>
+                    <button type="button" class="btn-secondary" id="addPortfolioBtn" style="margin-top: 15px;">+ Adicionar Projeto</button>
+                </div>
+
+                <div class="premium-section" id="premiumSection">
+                    <h3>✨ Upgrade para Premium</h3>
+                    <p>Desbloqueie recursos exclusivos e destaque-se no mercado</p>
+                    <ul class="premium-features">
+                        <li>Portfólios ilimitados</li>
+                        <li>Mensagens personalizadas ilimitadas</li>
+                        <li>Destaque no perfil</li>
+                        <li>Estatísticas avançadas</li>
+                        <li>Suporte prioritário</li>
+                    </ul>
+                    <button type="button" class="btn-premium" id="upgradeBtn">Fazer Upgrade - R$ 29,90/mês</button>
+                </div>
+
+                <div class="profile-section" id="contractorEditSection" style="display: none;">
+                    <h3>Informações da Empresa</h3>
+                    <div class="input-group">
+                        <input type="text" id="companyName" placeholder="Nome da Empresa" value="Tech Solutions">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="companyCNPJ" placeholder="CNPJ" value="12.345.678/0001-90">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 20px;">Salvar Alterações</button>
+                <a href="profile.html" class="btn-secondary" style="margin-top: 10px; display: block; text-align: center;">Cancelar</a>
+            </form>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        let portfolios = [];
+        const maxFreePortfolios = 3;
+        let isPremium = localStorage.getItem('isPremium') === 'true';
+
+        function initEditProfile() {
+            const userType = getUserType();
+            const freelancerSection = document.getElementById('freelancerEditSection');
+            const freelancerPortfolioSection = document.getElementById('freelancerPortfolioSection');
+            const contractorSection = document.getElementById('contractorEditSection');
+            
+            if (userType === 'freelancer') {
+                if (freelancerSection) {
+                    freelancerSection.style.display = 'block';
+                }
+                if (freelancerPortfolioSection) {
+                    freelancerPortfolioSection.style.display = 'block';
+                }
+                if (contractorSection) {
+                    contractorSection.style.display = 'none';
+                }
+                updatePortfolioLimit();
+                loadPortfolios();
+            } else {
+                if (freelancerSection) {
+                    freelancerSection.style.display = 'none';
+                }
+                if (freelancerPortfolioSection) {
+                    freelancerPortfolioSection.style.display = 'none';
+                }
+                if (contractorSection) {
+                    contractorSection.style.display = 'block';
+                }
+            }
+
+            const addPortfolioBtn = document.getElementById('addPortfolioBtn');
+            if (addPortfolioBtn) {
+                addPortfolioBtn.addEventListener('click', addPortfolio);
+            }
+
+            const upgradeBtn = document.getElementById('upgradeBtn');
+            if (upgradeBtn) {
+                upgradeBtn.addEventListener('click', function() {
+                    if (confirm('Deseja fazer upgrade para o plano Premium por R$ 29,90/mês?')) {
+                        localStorage.setItem('isPremium', 'true');
+                        isPremium = true;
+                        updatePortfolioLimit();
+                        alert('Upgrade realizado com sucesso!');
+                    }
+                });
+            }
+
+            const profileForm = document.getElementById('profileForm');
+            if (profileForm) {
+                profileForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Perfil atualizado com sucesso!');
+                    window.location.href = 'profile.html';
+                });
+            }
+
+            if (isPremium) {
+                const premiumSection = document.getElementById('premiumSection');
+                if (premiumSection) {
+                    premiumSection.style.display = 'none';
+                }
+            }
+        }
+
+        function loadPortfolios() {
+            const savedPortfolios = localStorage.getItem('portfolios');
+            if (savedPortfolios) {
+                portfolios = JSON.parse(savedPortfolios);
+            }
+            renderPortfolios();
+        }
+
+        function savePortfolios() {
+            localStorage.setItem('portfolios', JSON.stringify(portfolios));
+        }
+
+        function renderPortfolios() {
+            const grid = document.getElementById('portfolioGrid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+            
+            portfolios.forEach((portfolio, index) => {
+                const item = document.createElement('div');
+                item.className = 'portfolio-item';
+                item.innerHTML = `
+                    <img src="${portfolio.image}" alt="${portfolio.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="portfolio-placeholder" style="display: none;">📁</div>
+                    <button type="button" class="portfolio-remove" onclick="removePortfolio(${index})">×</button>
+                `;
+                grid.appendChild(item);
+            });
+
+            updatePortfolioLimit();
+        }
+
+        function addPortfolio() {
+            if (!isPremium && portfolios.length >= maxFreePortfolios) {
+                alert(`Você atingiu o limite de ${maxFreePortfolios} portfólios no plano gratuito. Faça upgrade para adicionar mais!`);
+                return;
+            }
+
+            const title = prompt('Título do projeto:');
+            if (!title) return;
+
+            const imageUrl = prompt('URL da imagem do projeto (ou deixe em branco para placeholder):') || 'https://via.placeholder.com/300x300?text=' + encodeURIComponent(title);
+
+            portfolios.push({
+                title: title,
+                image: imageUrl
+            });
+
+            savePortfolios();
+            renderPortfolios();
+        }
+
+        function removePortfolio(index) {
+            if (confirm('Deseja remover este projeto do portfólio?')) {
+                portfolios.splice(index, 1);
+                savePortfolios();
+                renderPortfolios();
+            }
+        }
+
+        function updatePortfolioLimit() {
+            const limitDiv = document.getElementById('portfolioLimit');
+            const countSpan = document.getElementById('portfolioCount');
+            
+            if (isPremium) {
+                if (limitDiv) limitDiv.style.display = 'none';
+            } else {
+                if (limitDiv) limitDiv.style.display = 'block';
+                if (countSpan) {
+                    countSpan.textContent = `${portfolios.length}/${maxFreePortfolios}`;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Preencher formulário com dados do usuário autenticado
+            fetch('/api/user')
+              .then(resp => resp.json())
+              .then(data => {
+                if (!data.logado) {
+                  window.location.href = 'index.html';
+                  return;
+                }
+                document.getElementById('profileName').value = data.nome;
+                document.getElementById('profileEmail').value = data.email;
+                document.getElementById('profilePhone').value = data.telefone;
+                document.getElementById('profileLocation').value = data.localizacao || '';
+                document.getElementById('profileBio').value = data.bio || '';
+
+                // Habilidades (se chegar em formato string separada por vírgula)
+                const tagsContainer = document.getElementById('tagsContainer');
+                tagsContainer.innerHTML = '';
+                if (data.habilidades) {
+                    data.habilidades.split(',').forEach(skill => {
+                        if (skill.trim()) {
+                            const tag = document.createElement('div');
+                            tag.className = 'tag-item';
+                            tag.innerHTML = `<span>${skill.trim()}</span><button type="button" class="tag-remove" onclick="this.parentElement.remove()">×</button>`;
+                            tagsContainer.appendChild(tag);
+                        }
+                    });
+                }
+                // Contratante
+                if (data.empresa) document.getElementById('companyName').value = data.empresa;
+                if (data.cnpj) document.getElementById('companyCNPJ').value = data.cnpj;
+              });
+
+            // Salvar alterações pelo backend
+            document.getElementById('profileForm').addEventListener('submit', async function(e) {
+              e.preventDefault();
+              // Coletar habilidades
+              const tags = [...document.querySelectorAll('#tagsContainer .tag-item span')].map(span => span.textContent.trim());
+              const payload = {
+                  nome: document.getElementById('profileName').value,
+                  email: document.getElementById('profileEmail').value,
+                  telefone: document.getElementById('profilePhone').value,
+                  localizacao: document.getElementById('profileLocation').value,
+                  bio: document.getElementById('profileBio').value,
+                  habilidades: tags.join(', '),
+                  empresa: document.getElementById('companyName') ? document.getElementById('companyName').value : '',
+                  cnpj: document.getElementById('companyCNPJ') ? document.getElementById('companyCNPJ').value : ''
+              };
+              const resp = await fetch('/api/update-profile', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+              });
+              if (resp.ok) {
+                alert('Perfil atualizado com sucesso!');
+                window.location.href = 'profile.html';
+              } else {
+                alert('Erro ao atualizar perfil!');
+              }
+            });
+        });
+    </script>
+</body>
+</html>
+

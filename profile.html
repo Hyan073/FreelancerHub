@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Meu Perfil</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <main class="content">
+            <div class="profile-header">
+                <div class="profile-avatar-large">JS</div>
+                <h2 id="profileName">João Silva</h2>
+                <p id="profileType" class="profile-type">Freelancer</p>
+                <div class="profile-rating">
+                    <span class="rating-stars">
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star filled">⭐</span>
+                        <span class="star">⭐</span>
+                    </span>
+                    <span class="rating-number">4.2</span>
+                    <span id="premiumBadge" class="premium-badge" style="display: none;">✨ Premium</span>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Sobre</h3>
+                <p class="profile-bio">Desenvolvedor mobile com 5 anos de experiência em React Native e desenvolvimento iOS/Android. Especializado em criar aplicativos escaláveis e performáticos.</p>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Informações de Contato</h3>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">joao.silva@email.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Telefone</span>
+                    <span class="info-value">(11) 98765-4321</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Localização</span>
+                    <span class="info-value">São Paulo, SP</span>
+                </div>
+            </div>
+            
+            <div class="profile-section" id="freelancerSection">
+                <h3>Habilidades</h3>
+                <div class="job-tags">
+                    <span class="tag">React Native</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Firebase</span>
+                </div>
+            </div>
+            
+            <div class="profile-section" id="freelancerPortfolioSection">
+                <h3>Portfólio</h3>
+                <div class="portfolio-grid" id="profilePortfolioGrid">
+                </div>
+            </div>
+            
+            <div class="profile-section" id="contractorSection" style="display: none;">
+                <h3>Empresa</h3>
+                <div class="info-item">
+                    <span class="info-label">Nome da Empresa</span>
+                    <span class="info-value">Tech Solutions</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CNPJ</span>
+                    <span class="info-value">12.345.678/0001-90</span>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Estatísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="statProjects">12</span>
+                        <span class="stat-label">Projetos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statRating">4.2</span>
+                        <span class="stat-label">Avaliação</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statCompleted">10</span>
+                        <span class="stat-label">Concluídos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="edit-profile.html" class="btn-secondary" style="margin-top: 20px; display: block; text-align: center; text-decoration: none;">Editar Perfil</a>
+            <button class="btn-secondary" style="margin-top: 10px; background: #f44336; color: white; border-color: #f44336;" onclick="localStorage.clear(); window.location.href='index.html';">Sair</button>
+    
+    <script>
+        function loadProfilePortfolios() {
+            const savedPortfolios = localStorage.getItem('portfolios');
+            const grid = document.getElementById('profilePortfolioGrid');
+            if (!grid) return;
+            
+            if (savedPortfolios) {
+                const portfolios = JSON.parse(savedPortfolios);
+                grid.innerHTML = '';
+                portfolios.forEach(portfolio => {
+                    const item = document.createElement('div');
+                    item.className = 'portfolio-item';
+                    item.innerHTML = `
+                        <img src="${portfolio.image}" alt="${portfolio.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="portfolio-placeholder" style="display: none;">📁</div>
+                    `;
+                    grid.appendChild(item);
+                });
+            } else {
+                grid.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">Nenhum projeto adicionado ainda</p>';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfilePortfolios();
+            fetch('/api/user')
+              .then(resp => resp.json())
+              .then(data => {
+                if (!data.logado) {
+                  window.location.href = 'index.html';
+                  return;
+                }
+                // Nome e tipo
+                document.getElementById('profileName').textContent = data.nome;
+                document.getElementById('profileType').textContent = data.tipo === 'freelancer' ? 'Freelancer' : 'Contratante';
+                // Email, telefone, localização
+                const values = document.querySelectorAll('.info-item .info-value');
+                if (values[0]) values[0].textContent = data.email;
+                if (values[1]) values[1].textContent = data.telefone;
+                if (values[2]) values[2].textContent = data.localizacao || '';
+                // Sobre (bio)
+                let bioTag = document.querySelector('.profile-bio');
+                if (bioTag) bioTag.textContent = data.bio || 'Nenhuma informação cadastrada.';
+                // Atualiza avatar
+                let initials = data.nome.split(' ').map(p=>p[0]).join('').substring(0,2).toUpperCase();
+                let avatar = document.querySelector('.profile-avatar-large');
+                if (avatar) avatar.textContent = initials;
+                // Habilidades
+                let skillsDiv = document.querySelector('.job-tags');
+                if (skillsDiv) {
+                  skillsDiv.innerHTML = '';
+                  if (data.habilidades) {
+                    data.habilidades.split(',').forEach(skill => {
+                      if (skill.trim()) {
+                        const span = document.createElement('span');
+                        span.className = 'tag';
+                        span.textContent = skill.trim();
+                        skillsDiv.appendChild(span);
+                      }
+                    });
+                  } else {
+                    skillsDiv.innerHTML = '<span style="color: var(--text-secondary);">Nenhuma habilidade cadastrada</span>';
+                  }
+                }
+              });
+
+            // Botão sair realiza logout no backend
+            let btns = document.querySelectorAll('button, .btn-secondary');
+            btns.forEach(btn => {
+              if(btn.textContent.trim().toLowerCase() === 'sair') {
+                btn.onclick = async function() {
+                  await fetch('/api/logout', {method:'POST'});
+                  window.location.href = 'index.html';
+                }
+              }
+            });
+        });
+    </script>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        function checkPremiumStatus() {
+            const isPremium = localStorage.getItem('isPremium') === 'true';
+            const premiumBadge = document.getElementById('premiumBadge');
+            if (premiumBadge && isPremium) {
+                premiumBadge.style.display = 'inline-flex';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkPremiumStatus();
+            loadProfilePortfolios();
+        });
+    </script>
+</body>
+</html>
+
+

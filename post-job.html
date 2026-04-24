@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Publicar Vaga</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Publicar Vaga</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <main class="content">
+            <form class="job-form">
+                <div class="input-group">
+                    <label>Título da Vaga</label>
+                    <input type="text" placeholder="Ex: Desenvolvedor React Native" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Categoria</label>
+                    <select required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="dev">Desenvolvimento</option>
+                        <option value="design">Design</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="writing">Redação</option>
+                        <option value="other">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label>Descrição</label>
+                    <textarea rows="5" placeholder="Descreva os detalhes do projeto, requisitos e expectativas..." required></textarea>
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Orçamento (R$)</label>
+                        <input type="number" placeholder="0,00" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Prazo (dias)</label>
+                        <input type="number" placeholder="30" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Habilidades Necessárias</label>
+                    <div class="tags-input">
+                        <input type="text" placeholder="Digite e pressione Enter" id="skillsInput">
+                        <div class="tags-container" id="tagsContainer"></div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Tipo de Trabalho</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="workType" value="remote" checked>
+                            <span>Remoto</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="workType" value="hybrid">
+                            <span>Híbrido</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="workType" value="onsite">
+                            <span>Presencial</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Publicar Vaga</button>
+            </form>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

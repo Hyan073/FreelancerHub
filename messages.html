@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Mensagens</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Mensagens</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <main class="content">
+            <div class="messages-container">
+                <div class="messages-list" id="messagesList">
+                    <div class="message-item">
+                        <div class="message-avatar">JS</div>
+                        <div class="message-content">
+                            <p class="message-text">Olá! Tenho interesse no seu projeto.</p>
+                            <span class="message-time">10:30</span>
+                        </div>
+                    </div>
+                    
+                    <div class="message-item sent">
+                        <div class="message-avatar">VC</div>
+                        <div class="message-content">
+                            <p class="message-text">Ótimo! Podemos conversar sobre os detalhes.</p>
+                            <span class="message-time">10:32</span>
+                        </div>
+                    </div>
+                    
+                    <div class="message-item">
+                        <div class="message-avatar">JS</div>
+                        <div class="message-content">
+                            <p class="message-text">Qual seria o prazo para entrega?</p>
+                            <span class="message-time">10:33</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-messages">
+                    <div class="quick-messages-title">💬 Mensagens Rápidas</div>
+                    <div class="quick-messages-grid">
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Olá! Tenho interesse no seu projeto.')">Olá! Tenho interesse</button>
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Qual é o orçamento do projeto?')">Qual o orçamento?</button>
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Qual seria o prazo de entrega?')">Qual o prazo?</button>
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Podemos agendar uma reunião?')">Agendar reunião</button>
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Obrigado pela oportunidade!')">Obrigado!</button>
+                        <button class="quick-message-btn" onclick="sendQuickMessage('Preciso de mais informações.')">Mais informações</button>
+                    </div>
+                    
+                    <div id="premiumMessageNotice" class="premium-message-notice" style="display: none;">
+                        <p>💎 Para enviar mensagens personalizadas, faça upgrade para Premium</p>
+                        <button class="btn-unlock" onclick="upgradeForMessages()">Desbloquear Mensagens</button>
+                    </div>
+                    
+                    <div class="message-input-area">
+                        <textarea 
+                            class="message-input" 
+                            id="messageInput" 
+                            placeholder="Digite sua mensagem personalizada..." 
+                            rows="1"
+                            disabled
+                        ></textarea>
+                        <button class="btn-send" id="sendBtn" disabled onclick="sendCustomMessage()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        let isPremium = localStorage.getItem('isPremium') === 'true';
+        let hasUnlockedMessages = localStorage.getItem('hasUnlockedMessages') === 'true';
+
+        function initMessages() {
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const premiumNotice = document.getElementById('premiumMessageNotice');
+
+            if (isPremium || hasUnlockedMessages) {
+                if (messageInput) {
+                    messageInput.disabled = false;
+                    messageInput.placeholder = 'Digite sua mensagem...';
+                }
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                }
+                if (premiumNotice) {
+                    premiumNotice.style.display = 'none';
+                }
+            } else {
+                if (premiumNotice) {
+                    premiumNotice.style.display = 'block';
+                }
+            }
+
+            if (messageInput) {
+                messageInput.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+
+                messageInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (!this.disabled) {
+                            sendCustomMessage();
+                        }
+                    }
+                });
+            }
+        }
+
+        function sendQuickMessage(text) {
+            const messagesList = document.getElementById('messagesList');
+            if (!messagesList) return;
+
+            const messageItem = document.createElement('div');
+            messageItem.className = 'message-item sent';
+            messageItem.innerHTML = `
+                <div class="message-avatar">VC</div>
+                <div class="message-content">
+                    <p class="message-text">${text} <span class="message-badge">Rápida</span></p>
+                    <span class="message-time">${getCurrentTime()}</span>
+                </div>
+            `;
+            messagesList.appendChild(messageItem);
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+
+        function sendCustomMessage() {
+            if (!isPremium && !hasUnlockedMessages) {
+                alert('Você precisa fazer upgrade para enviar mensagens personalizadas!');
+                return;
+            }
+
+            const messageInput = document.getElementById('messageInput');
+            if (!messageInput || !messageInput.value.trim()) return;
+
+            const messagesList = document.getElementById('messagesList');
+            if (!messagesList) return;
+
+            const messageItem = document.createElement('div');
+            messageItem.className = 'message-item sent';
+            messageItem.innerHTML = `
+                <div class="message-avatar">VC</div>
+                <div class="message-content">
+                    <p class="message-text">${messageInput.value}</p>
+                    <span class="message-time">${getCurrentTime()}</span>
+                </div>
+            `;
+            messagesList.appendChild(messageItem);
+            messagesList.scrollTop = messagesList.scrollHeight;
+
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+        }
+
+        function upgradeForMessages() {
+            if (confirm('Deseja desbloquear mensagens personalizadas por R$ 9,90 (único pagamento)?')) {
+                localStorage.setItem('hasUnlockedMessages', 'true');
+                hasUnlockedMessages = true;
+                initMessages();
+                alert('Mensagens personalizadas desbloqueadas!');
+            }
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initMessages();
+        });
+    </script>
+</body>
+</html>
+

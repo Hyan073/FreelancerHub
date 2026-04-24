@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Cadastro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="register-card">
+            <div class="header-nav">
+                <a href="index.html" class="back-btn">← Voltar</a>
+            </div>
+            
+            <div class="logo">
+                <h1>Criar Conta</h1>
+                <p>Escolha o tipo de perfil</p>
+            </div>
+            
+            <div class="user-type-selector">
+                <button class="type-card active" data-type="freelancer">
+                    <div class="type-icon">💼</div>
+                    <h3>Freelancer</h3>
+                    <p>Ofereça seus serviços e encontre projetos</p>
+                </button>
+                
+                <button class="type-card" data-type="contractor">
+                    <div class="type-icon">🏢</div>
+                    <h3>Contratante</h3>
+                    <p>Contrate profissionais para seus projetos</p>
+                </button>
+            </div>
+            
+            <form class="register-form">
+                <div class="input-group">
+                    <input type="text" placeholder="Nome completo" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="telefone" placeholder="Telefone" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Senha" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Confirmar senha" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+            
+            <div class="theme-toggle">
+                <button id="themeBtn" class="theme-btn">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
+

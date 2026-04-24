@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Avaliações</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Avaliações</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <div class="ratings-tabs">
+            <button class="tab-btn active" data-tab="received">Recebidas</button>
+            <button class="tab-btn" data-tab="given">Dadas</button>
+        </div>
+        
+        <main class="content">
+            <div class="rating-card">
+                <div class="rating-header">
+                    <div class="user-avatar">JS</div>
+                    <div class="user-info">
+                        <h3>João Silva</h3>
+                        <div class="rating-stars">
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="rating-comment">Excelente profissional! Entregou o projeto antes do prazo e com qualidade impecável.</p>
+                <span class="rating-date">15 de Janeiro, 2024</span>
+            </div>
+            
+            <div class="rating-card">
+                <div class="rating-header">
+                    <div class="user-avatar">MC</div>
+                    <div class="user-info">
+                        <h3>Maria Costa</h3>
+                        <div class="rating-stars">
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="rating-comment">Super recomendo! Comunicativa, pontual e muito talentosa. Vou contratar novamente.</p>
+                <span class="rating-date">10 de Janeiro, 2024</span>
+            </div>
+            
+            <div class="rating-card">
+                <div class="rating-header">
+                    <div class="user-avatar">PS</div>
+                    <div class="user-info">
+                        <h3>Pedro Santos</h3>
+                        <div class="rating-stars">
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star filled">⭐</span>
+                            <span class="star">⭐</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="rating-comment">Bom trabalho, mas poderia ter sido mais proativo na comunicação.</p>
+                <span class="rating-date">5 de Janeiro, 2024</span>
+            </div>
+            
+            <button class="btn-primary btn-new-rating">Nova Avaliação</button>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

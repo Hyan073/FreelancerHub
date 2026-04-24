@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceHub - Comunidade</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Comunidade</h1>
+            <button id="themeBtn" class="theme-btn-header">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar na comunidade...">
+            <span class="search-icon">🔍</span>
+        </div>
+        
+        <div class="community-filters">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Dicas</button>
+            <button class="filter-btn">Projetos</button>
+            <button class="filter-btn">Networking</button>
+        </div>
+        
+        <main class="content">
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <h3>João Silva</h3>
+                        <span class="post-time">há 2 horas</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Acabei de finalizar um projeto incrível de desenvolvimento web! Alguém mais trabalha com React Native?</p>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 12</button>
+                    <button class="action-btn">💬 5</button>
+                    <button class="action-btn">📤 Compartilhar</button>
+                </div>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="user-avatar">MC</div>
+                    <div class="user-info">
+                        <h3>Maria Costa</h3>
+                        <span class="post-time">há 5 horas</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Dica: Sempre estabeleça prazos claros com seus clientes desde o início. Isso evita muitos problemas!</p>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 28</button>
+                    <button class="action-btn">💬 8</button>
+                    <button class="action-btn">📤 Compartilhar</button>
+                </div>
+            </div>
+            
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="user-avatar">PS</div>
+                    <div class="user-info">
+                        <h3>Pedro Santos</h3>
+                        <span class="post-time">há 1 dia</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Procurando designer gráfico para projeto de branding. Orçamento: R$ 3.000 - R$ 5.000</p>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn">👍 15</button>
+                    <button class="action-btn">💬 12</button>
+                    <button class="action-btn">📤 Compartilhar</button>
+                </div>
+            </div>
+        </main>
+        
+        <nav class="bottom-nav" id="bottomNav">
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
